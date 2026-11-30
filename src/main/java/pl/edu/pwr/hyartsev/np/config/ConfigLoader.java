@@ -1,5 +1,7 @@
 package pl.edu.pwr.hyartsev.np.config;
 
+import io.github.cdimascio.dotenv.Dotenv;
+
 import org.apache.commons.configuration2.Configuration;
 import org.apache.commons.configuration2.builder.fluent.Configurations;
 import org.apache.commons.configuration2.ex.ConfigurationException;
@@ -21,17 +23,30 @@ public class ConfigLoader {
     }
 
     /**
-     * gets orders directory from read-out configuration
+     * gets orders directory from environmental variable or from read-out configuration
      * @throws IllegalStateException when there is no path to the orders directory, or it is empty
      * @return String ordersDirectoryPath which is the direct path to the orders directory
      */
     public String getOrdersDirectory() {
-        String ordersDirectoryPath = config.getString("orders.directory");
+
+        Dotenv dotenv = Dotenv.configure()
+                .directory("./src/main/resources")
+                .ignoreIfMalformed()
+                .ignoreIfMissing()
+                .load();
+
+        String ordersDirectoryPath =dotenv.get("ORDERS_DIRECTORY");
 
         if (ordersDirectoryPath == null || ordersDirectoryPath.isBlank()) {
-            System.err.println("Brak ustawienia orders.directory w konfiguracji!");
-            throw new IllegalStateException(
-                    "Wystąpił błąd: 'orders.directory' nie został znaleziony lub jest pusty!");
+
+            ordersDirectoryPath = config.getString("orders.directory");
+
+            if (ordersDirectoryPath == null || ordersDirectoryPath.isBlank()) {
+                System.err.println("Brak ustawienia orders.directory w konfiguracji!");
+                throw new IllegalStateException(
+                        "Wystąpił błąd: 'orders.directory' nie został znaleziony lub jest pusty!");
+            }
+
         }
 
         System.out.println("Pomyślnie wczytano ścieżkę do zamówień: " + ordersDirectoryPath);

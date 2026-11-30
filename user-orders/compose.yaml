@@ -3,5 +3,7 @@ services:
     app:
         image: order-management:1
         container_name: "order-management-container"
+        environment:
+            - ORDERS_DIRECTORY=/app/orders
         volumes:
-        - "./orders:/app/orders"
+            - "./orders:/app/orders"
