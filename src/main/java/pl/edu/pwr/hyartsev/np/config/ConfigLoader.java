@@ -39,6 +39,8 @@ public class ConfigLoader {
 
         if (ordersDirectoryPath == null || ordersDirectoryPath.isBlank()) {
 
+            System.err.println("Wczytanie sciezki ze zmiennej srodowiskowej nie powiodlo sie.");
+
             ordersDirectoryPath = config.getString("orders.directory");
 
             if (ordersDirectoryPath == null || ordersDirectoryPath.isBlank()) {
