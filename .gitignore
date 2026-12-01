@@ -1,5 +1,6 @@
 target/
-!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
@@ -34,3 +35,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+gitea/data/
+gitea/config/

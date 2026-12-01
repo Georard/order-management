@@ -30,12 +30,11 @@ public class ConfigLoader {
     public String getOrdersDirectory() {
 
         Dotenv dotenv = Dotenv.configure()
-                .directory("./src/main/resources")
                 .ignoreIfMalformed()
                 .ignoreIfMissing()
                 .load();
 
-        String ordersDirectoryPath =dotenv.get("ORDERS_DIRECTORY");
+        String ordersDirectoryPath = dotenv.get("ORDERS_DIRECTORY");
 
         if (ordersDirectoryPath == null || ordersDirectoryPath.isBlank()) {
 
