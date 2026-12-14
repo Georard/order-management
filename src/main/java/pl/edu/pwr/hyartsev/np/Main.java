@@ -11,6 +11,7 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+        // for test commit
         try {
             // zadanie 3
             ConfigLoader configLoader = new ConfigLoader();
